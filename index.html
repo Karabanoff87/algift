@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Новым Годом, Любимая! 🎄</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+    <!-- Гирлянда -->
+    <div class="garland">
+        <div class="garland-lights" id="garlandLights"></div>
+    </div>
+
+    <!-- Снежинки -->
+    <div class="snowflakes" id="snowflakes"></div>
+
+    <!-- Звёзды -->
+    <div class="stars-bg" id="stars"></div>
+
+    <!-- Фейерверки -->
+    <div class="fireworks-container" id="fireworks"></div>
+
+    <!-- Плавающие украшения -->
+    <div class="floating-ornament" style="top:20%;left:5%;animation-delay:0s">🎄</div>
+    <div class="floating-ornament" style="top:40%;right:8%;animation-delay:2s">🎁</div>
+    <div class="floating-ornament" style="top:60%;left:3%;animation-delay:4s">⭐</div>
+    <div class="floating-ornament" style="top:80%;right:5%;animation-delay:1s">🎀</div>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="year-text">2027</div>
+        <h1 class="hero-title">С Новым Годом, Любимая!</h1>
+        <p class="hero-subtitle">
+            Пусть этот новый год принесёт нам ещё больше счастья, тепла и любви.
+            Ты — лучшее, что случилось в моей жизни ✨
+        </p>
+        <div class="scroll-indicator">
+            <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+        </div>
+    </section>
+
+    <!-- ЁЛКА -->
+    <section class="tree-section">
+        <div class="reveal">
+            <div class="christmas-tree">
+                <div class="tree-star">⭐</div>
+                <div class="tree-layer tree-layer-1"></div>
+                <div class="tree-layer tree-layer-2"></div>
+                <div class="tree-layer tree-layer-3"></div>
+                <div class="tree-trunk"></div>
+                <div class="tree-ornament" style="top:70px;left:85px;background:#ff4444;color:#ff4444"></div>
+                <div class="tree-ornament" style="top:95px;left:120px;background:#44aaff;color:#44aaff"></div>
+                <div class="tree-ornament" style="top:120px;left:70px;background:#ffdd44;color:#ffdd44"></div>
+                <div class="tree-ornament" style="top:145px;left:130px;background:#ff44ff;color:#ff44ff"></div>
+                <div class="tree-ornament" style="top:170px;left:60px;background:#44ff44;color:#44ff44"></div>
+                <div class="tree-ornament" style="top:190px;left:140px;background:#ff8844;color:#ff8844"></div>
+                <div class="tree-ornament" style="top:210px;left:90px;background:#ff4444;color:#ff4444"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПОЗДРАВЛЕНИЕ -->
+    <section class="message-section">
+        <div class="message-card reveal">
+            <h2>Моя любимая!</h2>
+            <p>
+                В этот волшебный вечер, когда весь мир замирает в ожидании чуда,
+                я хочу сказать тебе спасибо — за каждый момент, проведённый вместе,
+                за твою улыбку, которая освещает мой мир ярче любых гирлянд.
+            </p>
+            <p>
+                Ты делаешь каждый день особенным. Пусть Новый год будет наполнен
+                радостью, здоровьем и исполнением всех твоих мечтаний.
+                А я буду рядом, чтобы помогать им сбываться.
+            </p>
+            <p>
+                🥂 За нас, за нашу любовь и за новое счастье, которое нас ждёт!
+            </p>
+            <div class="signature">С любовью, навсегда твой ❤️</div>
+        </div>
+    </section>
+
+    <!-- СЕРТИФИКАТ -->
+    <section class="certificate-section">
+        <div class="reveal">
+            <h2>Подарок для тебя</h2>
+            <p class="subtitle">Немного расслабления и заботы о себе 💆‍♀️</p>
+
+            <div class="certificate">
+                <div class="certificate-inner">
+                    <div class="certificate-badge">🧖‍♀️</div>
+                    <h3>Подарочный сертификат</h3>
+                    <div class="cert-title">В спа-салон</div>
+                    <div class="cert-details">
+                        Этот сертификат даёт право на незабываемый день релакса и красоты — всё, что ты заслуживаешь,
+                        моя королева! 👑
+                    </div>
+                    <div class="cert-amount"> Полный день <br> спа-процедур</div>
+                    <div class="cert-note">Действителен для самой прекрасной девочки на свете</div>
+                </div>
+            </div>
+
+            <!-- ====== МЕСТО ДЛЯ ВСТРАИВАНИЯ ЭЛЕКТРОННОГО СЕРТИФИКАТА ====== -->
+            <!--
+                Вариант 1 — iframe (если сертификат на внешней странице):
+                <iframe src="URL_ВАШЕГО_СЕРТИФИКАТА" width="100%" height="400" frameborder="0"></iframe>
+
+                Вариант 2 — изображение:
+                <img src="certificate.jpg" alt="Сертификат в спа-салон" style="max-width:100%;border-radius:10px;margin-top:2rem">
+
+                Вариант 3 — PDF через embed:
+                <embed src="certificate.pdf" type="application/pdf" width="100%" height="500px">
+            -->
+            <div class="embed-slot" id="embedSlot">
+                <img src="certificate.jpg" alt="Сертификат в спа-салон" style="max-width:100%;border-radius:10px;margin-top:2rem">
+            </div>
+            <div class="download">
+                <a class="download-link" href="Сертификат № SDA0001410.pdf">Скачать сертификат</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <section class="footer">
+        <div class="hearts">💕</div>
+        <p>С любовью и нежностью</p>
+        <p class="footer-small">🎄 С Новым 2027 Годом! 🎄</p>
+    </section>
+
+    <script src="app.js"></script>
+</body>
+</html>

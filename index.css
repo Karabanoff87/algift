@@ -1,0 +1,651 @@
+/* =============================================
+   С НОВЫМ ГОДОМ, ЛЮБИМАЯ! — стили
+   ============================================= */
+
+:root {
+    --gold: #d4af37;
+    --gold-light: #f4e4a6;
+    --red: #c41e3a;
+    --dark-blue: #0a1628;
+    --deep-purple: #1a0a2e;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: linear-gradient(180deg, var(--dark-blue) 0%, var(--deep-purple) 50%, #0d1b3e 100%);
+    color: var(--white);
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* === СНЕГОПАД === */
+.snowflakes {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1000;
+}
+
+.snowflake {
+    position: absolute;
+    top: -10px;
+    color: white;
+    font-size: 1em;
+    animation: fall linear infinite;
+    opacity: 0.8;
+    text-shadow: 0 0 5px rgba(255,255,255,0.5);
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-10px) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0.3;
+    }
+}
+
+/* === ГИРЛЯНДА === */
+.garland {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    z-index: 999;
+    display: flex;
+    justify-content: center;
+}
+
+.garland-lights {
+    display: flex;
+    gap: 30px;
+    padding-top: 10px;
+}
+
+.light {
+    width: 12px;
+    height: 18px;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    animation: glow 1.5s ease-in-out infinite alternate;
+    position: relative;
+}
+
+.light::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 6px;
+    background: #555;
+    border-radius: 2px;
+}
+
+.light:nth-child(4n+1) { background: #ff4444; box-shadow: 0 0 10px #ff4444, 0 0 20px #ff4444; animation-delay: 0s; }
+.light:nth-child(4n+2) { background: #44ff44; box-shadow: 0 0 10px #44ff44, 0 0 20px #44ff44; animation-delay: 0.3s; }
+.light:nth-child(4n+3) { background: #4444ff; box-shadow: 0 0 10px #4444ff, 0 0 20px #4444ff; animation-delay: 0.6s; }
+.light:nth-child(4n+4) { background: #ffdd44; box-shadow: 0 0 10px #ffdd44, 0 0 20px #ffdd44; animation-delay: 0.9s; }
+
+@keyframes glow {
+    0% { opacity: 0.4; transform: scale(0.9); }
+    100% { opacity: 1; transform: scale(1.1); }
+}
+
+/* === ЗВЁЗДЫ === */
+.stars-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 3s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.5); }
+}
+
+/* === ФЕЙЕРВЕРКИ === */
+.fireworks-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 998;
+}
+
+.firework-particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    animation: explode 1.5s ease-out forwards;
+}
+
+@keyframes explode {
+    0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--tx), var(--ty)) scale(0);
+        opacity: 0;
+    }
+}
+
+/* === ПЛАВАЮЩИЕ УКРАШЕНИЯ === */
+.floating-ornament {
+    position: fixed;
+    font-size: 2rem;
+    opacity: 0.15;
+    animation: float 6s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(10deg); }
+}
+
+/* === HERO СЕКЦИЯ === */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(ellipse at center, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.year-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1rem;
+    animation: shimmer 3s ease-in-out infinite;
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes shimmer {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.3); }
+}
+
+.hero-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    color: var(--white);
+    margin-bottom: 1.5rem;
+    text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+    position: relative;
+    z-index: 1;
+    animation: fadeInUp 2s ease-out;
+}
+
+.hero-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.8);
+    max-width: 600px;
+    line-height: 1.8;
+    position: relative;
+    z-index: 1;
+    animation: fadeInUp 2s ease-out 0.5s both;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: bounce 2s ease-in-out infinite;
+    z-index: 1;
+}
+
+.scroll-indicator svg {
+    width: 30px;
+    height: 30px;
+    fill: var(--gold);
+    opacity: 0.7;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(10px); }
+}
+
+/* === ЁЛКА === */
+.tree-section {
+    padding: 4rem 2rem;
+    text-align: center;
+    position: relative;
+}
+
+.christmas-tree {
+    margin: 2rem auto;
+    position: relative;
+    width: 200px;
+    height: 300px;
+}
+
+.tree-layer {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-style: solid;
+}
+
+.tree-layer-1 {
+    border-width: 0 50px 80px 50px;
+    border-color: transparent transparent #1a6b3c transparent;
+    top: 30px;
+    filter: drop-shadow(0 0 10px rgba(26, 107, 60, 0.5));
+}
+
+.tree-layer-2 {
+    border-width: 0 70px 90px 70px;
+    border-color: transparent transparent #15613a transparent;
+    top: 80px;
+    filter: drop-shadow(0 0 10px rgba(21, 97, 58, 0.5));
+}
+
+.tree-layer-3 {
+    border-width: 0 90px 100px 90px;
+    border-color: transparent transparent #0f5732 transparent;
+    top: 140px;
+    filter: drop-shadow(0 0 10px rgba(15, 87, 50, 0.5));
+}
+
+.tree-trunk {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30px;
+    height: 50px;
+    background: linear-gradient(to right, #4a2c17, #6b3d1f, #4a2c17);
+    border-radius: 0 0 5px 5px;
+}
+
+.tree-star {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 2.5rem;
+    animation: starPulse 2s ease-in-out infinite;
+    filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.8));
+}
+
+@keyframes starPulse {
+    0%, 100% { transform: translateX(-50%) scale(1); filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.8)); }
+    50% { transform: translateX(-50%) scale(1.2); filter: drop-shadow(0 0 25px rgba(255, 215, 0, 1)); }
+}
+
+.tree-ornament {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    animation: ornamentGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes ornamentGlow {
+    0% { box-shadow: 0 0 5px currentColor; transform: scale(1); }
+    100% { box-shadow: 0 0 15px currentColor, 0 0 25px currentColor; transform: scale(1.1); }
+}
+
+/* === ПОЗДРАВИТЕЛЬНАЯ СЕКЦИЯ === */
+.message-section {
+    padding: 6rem 2rem;
+    text-align: center;
+    position: relative;
+}
+
+.message-card {
+    max-width: 700px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 20px;
+    padding: 3rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.message-card::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, var(--gold), transparent, var(--gold), transparent);
+    border-radius: 22px;
+    z-index: -1;
+    animation: borderRotate 4s linear infinite;
+}
+
+@keyframes borderRotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.message-card h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(2rem, 5vw, 3rem);
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+}
+
+.message-card p {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    line-height: 2;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 1rem;
+}
+
+.message-card .signature {
+    font-family: 'Great Vibes', cursive;
+    font-size: 1.8rem;
+    color: var(--gold-light);
+    margin-top: 2rem;
+}
+
+/* === СЕРТИФИКАТ === */
+.certificate-section {
+    padding: 6rem 2rem;
+    text-align: center;
+}
+
+.certificate-section h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: var(--gold);
+    margin-bottom: 1rem;
+}
+
+.certificate-section .subtitle {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 3rem;
+}
+
+.certificate {
+    max-width: 600px;
+    margin: 0 auto;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #1a1a2e 100%);
+    border: 3px solid var(--gold);
+    border-radius: 15px;
+    padding: 3rem 2rem;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), inset 0 0 60px rgba(212, 175, 55, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.certificate:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), inset 0 0 80px rgba(212, 175, 55, 0.1);
+}
+
+.certificate::before,
+.certificate::after {
+    content: '';
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    border: 2px solid rgba(212, 175, 55, 0.2);
+    border-radius: 50%;
+}
+
+.certificate::before {
+    top: -50px;
+    left: -50px;
+}
+
+.certificate::after {
+    bottom: -50px;
+    right: -50px;
+}
+
+.certificate-inner {
+    position: relative;
+    z-index: 1;
+}
+
+.certificate-badge {
+    width: 80px;
+    height: 80px;
+    border: 3px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 2.5rem;
+    background: rgba(212, 175, 55, 0.1);
+    animation: pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); }
+    50% { box-shadow: 0 0 0 15px rgba(212, 175, 55, 0); }
+}
+
+.certificate h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+.certificate .cert-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.2rem;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+}
+
+.certificate .cert-details {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+}
+
+.certificate .cert-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--gold);
+    font-weight: 700;
+    margin: 1.5rem 0;
+    padding: 1rem;
+    border-top: 1px solid rgba(212, 175, 55, 0.3);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.certificate .cert-code {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 2px;
+    margin-top: 1rem;
+}
+
+.certificate .cert-note {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-top: 1.5rem;
+}
+
+/* === СЛОТ ДЛЯ ВСТРАИВАНИЯ СЕРТИФИКАТА === */
+.embed-slot {
+    max-width: 600px;
+    margin: 3rem auto 0;
+}
+
+.embed-slot iframe,
+.embed-slot img,
+.embed-slot embed {
+    border-radius: 10px;
+    max-width: 100%;
+}
+
+.download {
+    margin: 2rem auto;
+}
+
+.download-link {
+    color:aliceblue;
+    font-size: 1.1rem;
+    font-weight: 600;
+    font-style: normal;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.download-link:hover {
+    color:#4444ff;
+    
+}
+
+
+/* === FOOTER === */
+.footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    position: relative;
+}
+
+.footer .hearts {
+    font-size: 2rem;
+    animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.1); }
+    50% { transform: scale(1); }
+    75% { transform: scale(1.15); }
+}
+
+.footer p {
+    font-family: 'Great Vibes', cursive;
+    font-size: 1.5rem;
+    color: var(--gold-light);
+    margin-top: 1rem;
+}
+
+.footer .footer-small {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1rem;
+    margin-top: 0.5rem;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+/* === АНИМАЦИЯ ПОЯВЛЕНИЯ ПРИ СКРОЛЛЕ === */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* === АДАПТИВНОСТЬ === */
+@media (max-width: 768px) {
+    .message-card {
+        padding: 2rem 1.5rem;
+    }
+
+    .certificate {
+        padding: 2rem 1.5rem;
+    }
+
+    .garland-lights {
+        gap: 15px;
+    }
+
+    .light {
+        width: 8px;
+        height: 12px;
+    }
+}
